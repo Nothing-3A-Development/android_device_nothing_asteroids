@@ -974,6 +974,13 @@ vendor/lib64/libembmsservice.so|c1ac46330cb4bf04f58528f0f6dd78485631ee79
 vendor/lib64/vendor.qti.hardware.embmssl@1.0.so|f6b16d7e892c3f92d85815c334bbf40ed4ff0d8b
 vendor/lib64/vendor.qti.hardware.embmssl@1.1.so|fa451ff66a007d5eebff552d2fc1286a80c600df
 
+# Face Unlock
+vendor/bin/hw/android.hardware.biometrics.face-service.noth
+vendor/etc/init/android.hardware.biometrics.face-service.noth.rc
+vendor/etc/vintf/manifest/android.hardware.biometrics.face-service.noth.xml
+vendor/lib64/libcamera2ndk_vendor.so:vendor/lib64/libcamera2ndk_vendor-v34.so;FIX_SONAME
+vendor/lib64/libstfaceunlockppl.so
+
 # Fingerprint
 vendor/bin/hw/vendor.nothing.hardware.biometrics.fingerprint-service|cf6d9638ca6f9002d74c7ec09df07d6bf053125f
 vendor/etc/init/vendor.nothing.hardware.biometrics.fingerprint-service.rc|09b2c57d717bc266a276bd93eb8bc09c57ca727e
