@@ -1,0 +1,2 @@
+# Touchscreen gestures
+allow hal_power_default vendor_proc_touchpanel:file rw_file_perms;

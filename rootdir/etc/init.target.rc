@@ -130,6 +130,10 @@ on post-fs-data
     chmod 0660 /sys/bus/i2c/devices/13-0035/reg
     chmod 0660 /sys/bus/i2c/devices/13-0035/rw
 
+    wait /proc/touchpanel/gesture_mode 20
+    chown system system /proc/touchpanel/gesture_mode
+    chmod 0660 /proc/touchpanel/gesture_mode
+
     # Camera
     mkdir /data/vendor/camera 0775 camera camera
     chmod 0444 /mnt/vendor/persist/camera/bokeh_caldata_uw_persist.bin

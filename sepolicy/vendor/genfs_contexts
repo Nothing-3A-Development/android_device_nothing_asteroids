@@ -23,3 +23,6 @@ genfscon sysfs /panel_feature/panel_id3 u:object_r:sysfs_panel_feature:s0
 
 # Charger
 genfscon proc /charger u:object_r:vendor_proc_power_supply:s0
+
+# Touchscreen
+genfscon proc /touchpanel/gesture_mode u:object_r:vendor_proc_touchpanel:s0
