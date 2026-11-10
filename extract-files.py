@@ -35,8 +35,10 @@ lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
     (
         'com.qualcomm.qti.dpm.api@1.0',
+        'libntf',
         'vendor.qti.diaghal@1.0',
         'vendor.qti.hardware.dpmaidlservice-V1-ndk',
+        'vendor.qti.hardware.dpmservice@1.0',
         'vendor.qti.hardware.qccsyshal@1.0',
         'vendor.qti.hardware.qccsyshal@1.1',
         'vendor.qti.hardware.qccsyshal@1.2',
@@ -52,8 +54,6 @@ lib_fixups: lib_fixups_user_type = {
 blob_fixups: blob_fixups_user_type = {
     'system_ext/etc/seccomp_policy/tcmd.policy': blob_fixup()
         .add_line_if_missing('lseek: 1'),
-    'system/framework/WfdCommon.jar': blob_fixup()
-        .apktool_patch('blob-patches/WfdCommon.patch'),
     'system_ext/lib64/libwfdservice.so': blob_fixup()
         .replace_needed('android.media.audio.common.types-V4-cpp.so', 'android.media.audio.common.types-V5-cpp.so'),
     'system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2-halimpl.so': blob_fixup()
@@ -67,55 +67,41 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/libqms_client.so',
     ): blob_fixup()
         .add_needed('libbinder_shim.so'),
-    'vendor/etc/init/tctd.rc': blob_fixup()
-        .regex_replace('.+seclabel.+\n', ''),
+    'vendor/etc/init/vendor.noth.hardware.camera-service.rc': blob_fixup()
+        .regex_replace(r'\bNtCamAlgoCapacity\b', 'CameraServiceCapacity'),
+    'vendor/etc/init/vendor.qti.media.c2@1.0-service.rc': blob_fixup()
+        .regex_replace(r'writepid\s+/dev/cpuset/foreground/tasks', 'task_profiles ProcessCapacityHigh HighPerformance'),
+    'vendor/etc/seccomp_policy/atfwd@2.0.policy': blob_fixup()
+        .add_line_if_missing('lseek: 1'),
     'vendor/etc/seccomp_policy/wfdhdcphalservice.policy': blob_fixup()
         .add_line_if_missing('rt_tgsigqueueinfo: 1'),
     (
+        'vendor/lib64/camera/com.qti.eeprom.arcanine_back_imx882_eeprom.so',
+        'vendor/lib64/camera/com.qti.eeprom.arcanine_back_s5kjn5_eeprom.so',
+        'vendor/lib64/camera/com.qti.eeprom.arcanine_imx355_uw_eeprom.so',
+        'vendor/lib64/camera/com.qti.eeprom.arcanine_s5kgn9_wide_eeprom.so',
+        'vendor/lib64/camera/com.qti.eeprom.arcanine_s5kgnj_wide_eeprom.so',
+        'vendor/lib64/camera/com.qti.eeprom.arcanine_s5kjn1_front_eeprom.so',
+        'vendor/lib64/camera/com.qti.eeprom.arcanine_s5kkd1_front_eeprom.so',
         'vendor/lib64/camera/com.qti.eeprom.gt24p128c2csli_imx766.so',
         'vendor/lib64/camera/com.qti.eeprom.gt24p64b_imx688.so',
         'vendor/lib64/camera/com.qti.eeprom.irs2381c_polar.so',
         'vendor/lib64/camera/com.qti.eeprom.truly_cmb433.so',
+        'vendor/lib64/camera/com.qti.ois.arcanine_imx882_tele_ois.so',
         'vendor/lib64/camera/com.qti.ois.bu63169gwz.so',
         'vendor/lib64/camera/com.qti.ois.dw9784.so',
-        'vendor/lib64/camera/com.qti.sensor.camano_imx688.so',
+        'vendor/lib64/camera/com.qti.sensor.arcanine_qtech_imx882_tele.so',
+        'vendor/lib64/camera/com.qti.sensor.arcanine_shinetech_imx355_uw.so',
+        'vendor/lib64/camera/com.qti.sensor.arcanine_shinetech_s5kgn9_main.so',
+        'vendor/lib64/camera/com.qti.sensor.arcanine_shinetech_s5kgnj_main.so',
+        'vendor/lib64/camera/com.qti.sensor.arcanine_shinetech_s5kjn1_front.so',
+        'vendor/lib64/camera/com.qti.sensor.arcanine_shinetech_s5kjn5_tele.so',
+        'vendor/lib64/camera/com.qti.sensor.arcanine_shinetech_s5kkd1_front.so',
         'vendor/lib64/camera/com.qti.sensor.camano_imx766.so',
-        'vendor/lib64/camera/com.qti.sensor.camano_ov64b40.so',
         'vendor/lib64/camera/com.qti.sensor.camano_s5k3m5.so',
-        'vendor/lib64/camera/com.qti.sensor.fp6_imx896.so',
-        'vendor/lib64/camera/com.qti.sensor.imx362.so',
-        'vendor/lib64/camera/com.qti.sensor.imx363.so',
-        'vendor/lib64/camera/com.qti.sensor.imx376.so',
-        'vendor/lib64/camera/com.qti.sensor.imx386.so',
-        'vendor/lib64/camera/com.qti.sensor.imx476.so',
-        'vendor/lib64/camera/com.qti.sensor.imx481.so',
-        'vendor/lib64/camera/com.qti.sensor.imx519.so',
-        'vendor/lib64/camera/com.qti.sensor.imx563.so',
-        'vendor/lib64/camera/com.qti.sensor.imx576.so',
-        'vendor/lib64/camera/com.qti.sensor.imx586.so',
-        'vendor/lib64/camera/com.qti.sensor.imx588.so',
-        'vendor/lib64/camera/com.qti.sensor.imx686.so',
-        'vendor/lib64/camera/com.qti.sensor.imx688.so',
-        'vendor/lib64/camera/com.qti.sensor.imx766.so',
-        'vendor/lib64/camera/com.qti.sensor.max7366_6dof.so',
-        'vendor/lib64/camera/com.qti.sensor.max7366_eyetrack.so',
-        'vendor/lib64/camera/com.qti.sensor.max7366_ov6211.so',
-        'vendor/lib64/camera/com.qti.sensor.max7366_ov9282.so',
-        'vendor/lib64/camera/com.qti.sensor.ov13855.so',
-        'vendor/lib64/camera/com.qti.sensor.ov13b10.so',
-        'vendor/lib64/camera/com.qti.sensor.ov64b40.so',
-        'vendor/lib64/camera/com.qti.sensor.ov7251.so',
-        'vendor/lib64/camera/com.qti.sensor.s5k2l7.so',
-        'vendor/lib64/camera/com.qti.sensor.s5k2x5sp.so',
-        'vendor/lib64/camera/com.qti.sensor.s5k33dxx.so',
         'vendor/lib64/camera/com.qti.sensor.s5k3m5.so',
-        'vendor/lib64/camera/com.qti.sensor.s5k3p9.so',
-        'vendor/lib64/camera/com.qti.sensor.s5k4h7.so',
-        'vendor/lib64/camera/com.qti.sensor.s5k5e9yu05.so',
-        'vendor/lib64/camera/com.qti.sensor.s5k5e9yx04.so',
         'vendor/lib64/camera/com.qti.sensor.s5khp1s.so',
         'vendor/lib64/camera/com.qti.sensor.s5kjd1sp.so',
-        'vendor/lib64/camera/com.qti.sensor.s5kkd1sp.so',
         'vendor/lib64/camera/components/com.qti.node.depth.so',
         'vendor/lib64/camera/components/com.qti.node.depthprovider.so',
         'vendor/lib64/camera/components/com.qti.node.dewarp.so',
@@ -128,10 +114,14 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/camera/components/com.qti.node.hdr10phist.so',
         'vendor/lib64/camera/components/com.qti.node.itofpreprocess.so',
         'vendor/lib64/camera/components/com.qti.node.ml.so',
+        'vendor/lib64/camera/components/com.qti.node.mlinference.so',
         'vendor/lib64/camera/components/com.qti.node.seg.so',
         'vendor/lib64/camera/components/com.qti.node.swec.so',
         'vendor/lib64/camera/components/com.qti.node.swregistration.so',
         'vendor/lib64/camera/components/com.qti.stats.cnndriver.so',
+        'vendor/lib64/camera/components/com.vidhance.node.gme.so',
+        'vendor/lib64/camera/components/com.vidhance.node.preview.so',
+        'vendor/lib64/camera/components/com.vidhance.node.video.so',
         'vendor/lib64/camera/components/libdepthmapwrapper_itof.so',
         'vendor/lib64/camera/components/libdepthmapwrapper_secure.so',
         'vendor/lib64/com.qti.camx.chiiqutils.so',
@@ -170,6 +160,7 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/hw/camera.qcom.so',
         'vendor/lib64/hw/com.qti.chi.offline.so',
         'vendor/lib64/hw/com.qti.chi.override.so',
+        'vendor/lib64/hw/libproviderextension.so',
         'vendor/lib64/libcamerapostproc.so',
         'vendor/lib64/libcamxhwnodecontext.so',
         'vendor/lib64/libcamxifestriping.so',
@@ -202,6 +193,30 @@ blob_fixups: blob_fixups_user_type = {
         'android.hardware.graphics.allocator-V2-ndk.so',
     ),
     (
+        'vendor/lib64/libntofflinepostproc.so',
+        'vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-service-impl.so',
+    ): blob_fixup().replace_needed(
+        'vendor.qti.hardware.camera.postproc@1.0.so',
+        'vendor.qti.hardware.camera.postproc@1.0-nothing.so',
+    ),
+    (
+        'vendor/lib64/libntcamallocator.so',
+        'vendor/lib64/vendor.noth.hardware.camera-service-impl.so',
+    ): blob_fixup()
+        .add_needed('libui_shim.so'),
+    'vendor/lib64/libarcsoft_dark_vision_raw.so': blob_fixup()
+        .clear_symbol_version('remote_register_buf')
+        .clear_symbol_version('rpcmem_alloc')
+        .clear_symbol_version('rpcmem_free'),
+    'vendor/lib64/libmorpho_RapidEffect.so': blob_fixup()
+        .clear_symbol_version('AHardwareBuffer_allocate')
+        .clear_symbol_version('AHardwareBuffer_describe')
+        .clear_symbol_version('AHardwareBuffer_lockPlanes')
+        .clear_symbol_version('AHardwareBuffer_release')
+        .clear_symbol_version('AHardwareBuffer_unlock'),
+    'vendor/lib64/libwa_sat.so': blob_fixup()
+        .binary_regex_replace(b'/system\x00', b'/vendor\x00'),
+    (
         'vendor/lib64/libcapiv2uvvendor.so',
         'vendor/lib64/liblistensoundmodel2vendor.so',
         'vendor/lib64/libVoiceSdk.so',
@@ -214,16 +229,6 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/libsnapdragoncolor-manager.so',
     ): blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
-    (
-        'vendor/lib64/libmfnr_raw_api.so',
-        'vendor/lib64/libTclAISuperfine.so',
-        'vendor/lib64/libTclImage_ImageEngine.so',
-    ): blob_fixup()
-        .clear_symbol_version('AHardwareBuffer_allocate')
-        .clear_symbol_version('AHardwareBuffer_describe')
-        .clear_symbol_version('AHardwareBuffer_lock')
-        .clear_symbol_version('AHardwareBuffer_release')
-        .clear_symbol_version('AHardwareBuffer_unlock'),
     'vendor/lib64/libperfgluelayer.so': blob_fixup()
         .sig_replace('87 08 00 94', '1F 20 03 D5'),
     'vendor/lib64/libqcodec2_core.so': blob_fixup()
@@ -241,7 +246,6 @@ module = ExtractUtilsModule(
     blob_fixups=blob_fixups,
     lib_fixups=lib_fixups,
     namespace_imports=namespace_imports,
-    add_firmware_proprietary_file=True,
 )
 
 if __name__ == '__main__':
