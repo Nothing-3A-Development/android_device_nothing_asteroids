@@ -147,6 +147,9 @@ debug.stagefright.c2inputsurface=-1
 debug.stagefright.ccodec=4
 debug.stagefright.omx_default_rank=0
 
+# NFC
+persist.vendor.nfc.streset=libstnfc-streset
+
 # OEM unlock
 ro.oem_unlock_supported=1
 
