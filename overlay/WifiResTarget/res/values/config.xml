@@ -11,7 +11,7 @@
     <bool name="config_wifi5ghzSupport">true</bool>
 
     <!-- boolean indicating whether the WiFi chipset has 6GHz band support -->
-    <bool name="config_wifi6ghzSupport">true</bool>
+    <bool name="config_wifi6ghzSupport">false</bool>
 
     <!-- Boolean indicating whether the wifi chipset supports background scanning mechanism.
          This mechanism allows the host to remain in suspend state and the dongle to actively
@@ -29,7 +29,7 @@
     <bool name="config_wifiSoftapIeee80211axSupported">true</bool>
 
     <!-- Wifi driver supports IEEE80211BE for softap -->
-    <bool name="config_wifiSoftapIeee80211beSupported">true</bool>
+    <bool name="config_wifiSoftapIeee80211beSupported">false</bool>
 
     <!-- Wifi driver supports IEEE80211AX single user beamformer for softap -->
     <bool name="config_wifiSoftapHeSuBeamformerSupported">true</bool>
@@ -38,7 +38,7 @@
     <bool name="config_wifiSoftapHeSuBeamformeeSupported">true</bool>
 
     <!-- Wifi driver supports 6GHz band for softap when chip support 6GHz -->
-    <bool name="config_wifiSoftap6ghzSupported">true</bool>
+    <bool name="config_wifiSoftap6ghzSupported">false</bool>
 
     <!-- Configure wifi tcp buffersizes in the form:
          rmem_min,rmem_def,rmem_max,wmem_min,wmem_def,wmem_max -->

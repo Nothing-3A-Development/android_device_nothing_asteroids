@@ -262,7 +262,7 @@ PRODUCT_PACKAGES += \
     WifiResTarget \
 
 PRODUCT_PACKAGES += \
-    ApertureResFP6
+    ApertureResAsteroids
 
 PRODUCT_PACKAGES += \
     NcmTetheringOverlay

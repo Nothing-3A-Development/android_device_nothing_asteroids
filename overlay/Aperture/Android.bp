@@ -4,6 +4,6 @@
 //
 
 runtime_resource_overlay {
-    name: "ApertureResFP6",
+    name: "ApertureResAsteroids",
     device_specific: true,
 }

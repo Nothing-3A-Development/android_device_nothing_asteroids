@@ -7,5 +7,5 @@
     <!-- Height of the status bar in portrait.
          Do not read this dimen directly. Use {@link SystemBarUtils#getStatusBarHeight} instead.
          -->
-    <dimen name="status_bar_height_portrait">48dp</dimen>
+    <dimen name="status_bar_height_portrait">126px</dimen>
 </resources>

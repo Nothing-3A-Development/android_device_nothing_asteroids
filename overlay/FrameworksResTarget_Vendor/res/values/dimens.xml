@@ -5,8 +5,8 @@
 -->
 <resources>
     <!-- Default radius of the software rounded corners. -->
-    <dimen name="rounded_corner_radius">20dp</dimen>
+    <dimen name="rounded_corner_radius">100px</dimen>
 
     <!-- Default paddings for content around the corners. -->
-    <dimen name="rounded_corner_content_padding">32px</dimen>
+    <dimen name="rounded_corner_content_padding">0dp</dimen>
 </resources>
