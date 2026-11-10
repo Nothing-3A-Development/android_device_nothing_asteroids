@@ -196,8 +196,12 @@ TARGET_USERIMAGES_USE_F2FS := true
 ENABLE_VENDOR_RIL_SERVICE := true
 
 # Security patch level
-BOOT_SECURITY_PATCH := 2026-10-05
-VENDOR_SECURITY_PATCH := $(BOOT_SECURITY_PATCH)
+BOOT_SECURITY_PATCH := 2026-11-05
+VENDOR_SECURITY_PATCH := 2026-04-05
+
+# KeyMint refuses boot images older than the stock patch level
+BOARD_MKBOOTIMG_ARGS += --os_patch_level $(BOOT_SECURITY_PATCH)
+BOARD_MKBOOTIMG_INIT_ARGS += --os_patch_level $(BOOT_SECURITY_PATCH)
 
 # Sepolicy
 include device/qcom/sepolicy_vndr/SEPolicy.mk
