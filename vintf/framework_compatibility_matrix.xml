@@ -4,10 +4,31 @@
 -->
 <compatibility-matrix version="1.0" type="framework">
     <hal format="aidl" optional="true">
-        <name>vendor.tcl.camera.algoservice</name>
-        <version>2</version>
+        <name>vendor.goodix.hardware.biometrics.fingerprint</name>
         <interface>
-            <name>ITctCameraAlgoService</name>
+            <name>IGoodixFingerprintDaemon</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl" optional="true">
+        <name>vendor.noth.hardware.camera</name>
+        <version>1-2</version>
+        <interface>
+            <name>INtCamService</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl" optional="true">
+        <name>vendor.noth.hardware.charge</name>
+        <interface>
+            <name>ICharge</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl" optional="true">
+        <name>vendor.noth.hardware.sensor.sensor_extension</name>
+        <interface>
+            <name>ISensorExtension</name>
             <instance>default</instance>
         </interface>
     </hal>
