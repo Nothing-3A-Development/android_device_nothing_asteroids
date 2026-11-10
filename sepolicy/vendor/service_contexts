@@ -1,5 +1,3 @@
-# Camera
-vendor.tcl.camera.algoservice.ITctCameraAlgoService/default    u:object_r:vendor_tct_camera_algo_service:s0
-
-# Fingerprint
-FocalFingerprintService    u:object_r:ff_service:s0
+vendor.noth.hardware.camera.INtCamService/default                       u:object_r:vendor_hal_noth_camera_service:s0
+vendor.noth.hardware.sensor.sensor_extension.ISensorExtension/default   u:object_r:hal_sensor_extension_aidl_service:s0
+vendor.noth.hardware.charge.ICharge/default                            u:object_r:vendor_hal_charge_service:s0

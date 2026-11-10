@@ -1,0 +1,12 @@
+type hal_nt_charger, domain;
+type hal_nt_charger_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(hal_nt_charger)
+
+binder_use(hal_nt_charger)
+add_service(hal_nt_charger, vendor_hal_charge_service)
+
+r_dir_file(hal_nt_charger, sysfs_thermal)
+rw_dir_file(hal_nt_charger, vendor_proc_power_supply)
+rw_dir_file(hal_nt_charger, vendor_sysfs_battery_supply)
+rw_dir_file(hal_nt_charger, vendor_sysfs_usb_supply)

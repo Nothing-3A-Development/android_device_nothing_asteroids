@@ -1,20 +1,25 @@
-# Battery
-genfscon sysfs /class/qcom-battery/charge_disable    u:object_r:vendor_sysfs_battery_supply:s0
-genfscon sysfs /class/qcom-battery/chgmod_fcc        u:object_r:vendor_sysfs_battery_supply:s0
+# Labels from Nothing OS 5 for paths our base policy does not cover
+genfscon proc /reserve_pool u:object_r:proc_meminfo:s0
+genfscon proc /reserve_pool/inpool_pid_0 u:object_r:proc_meminfo:s0
+genfscon proc /reserve_pool/inpool_pid_1 u:object_r:proc_meminfo:s0
+genfscon proc /reserve_pool/inpool_pid_2 u:object_r:proc_meminfo:s0
+genfscon proc /reserve_pool/inpool_pid_3 u:object_r:proc_meminfo:s0
+genfscon proc /reserve_pool/reserve_pool u:object_r:proc_meminfo:s0
+genfscon proc /reserve_pool/reserve_pool_cpu_set u:object_r:proc_meminfo:s0
+genfscon proc /reserve_pool/reserve_pool_info u:object_r:proc_meminfo:s0
+genfscon proc /reserve_pool/reserve_pool_pages u:object_r:proc_meminfo:s0
+genfscon sysfs /devices/platform/soc/8c0000.qcom,qupv3_1_geni_se/880000.i2c/i2c-7/7-003a/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/ac0000.qcom,qupv3_0_geni_se/a80000.i2c/i2c-0/0-0038/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/ac0000.qcom,qupv3_0_geni_se/a80000.spi/spi_master/spi0/spi0.0/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/soc:goodix_fp/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/soc:qcom,dsi-display-primary/wakeup u:object_r:sysfs_wakeup:s0
+genfscon proc /haptic/f0 u:object_r:proc_vibrate:s0
+genfscon proc /haptic/gpp u:object_r:proc_vibrator:s0
+genfscon proc /haptic/lra_resistance u:object_r:proc_vibrator:s0
+genfscon sysfs /panel_feature/fp_status u:object_r:sysfs_panel_feature:s0
+genfscon sysfs /panel_feature/panel_id1 u:object_r:sysfs_panel_feature:s0
+genfscon sysfs /panel_feature/panel_id2 u:object_r:sysfs_panel_feature:s0
+genfscon sysfs /panel_feature/panel_id3 u:object_r:sysfs_panel_feature:s0
 
-# emkit
-genfscon sysfs /emkit/info                 u:object_r:vendor_sysfs_info:s0
-genfscon sysfs /emkit/info/switch_state    u:object_r:fp_mmitest_sysfs:s0
-
-# Touchscreen
-genfscon sysfs /bus/spi/drivers/eswin_eph861x                                                         u:object_r:fp_mmitest_sysfs:s0
-genfscon sysfs /devices/platform/soc/ac0000.qcom,qupv3_0_geni_se/a80000.spi/spi_master/spi0/spi0.0    u:object_r:fp_mmitest_sysfs:s0
-
-# Vibrator
-genfscon sysfs /devices/platform/soc/8c0000.qcom,qupv3_1_geni_se/880000.i2c/i2c-7/7-005a/leds/aw_vibrator    u:object_r:sysfs_leds:s0
-
-# Wakeup
-genfscon sysfs /devices/platform/soc/ac0000.qcom,qupv3_0_geni_se/a80000.spi/spi_master/spi0/spi0.0/wakeup    u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc/ac0000.qcom,qupv3_0_geni_se/a84000.i2c/i2c-1/1-0027/wakeup              u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc/soc:focalfp_ft9362/wakeup                                               u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc/soc:hall_1/wakeup                                                       u:object_r:sysfs_wakeup:s0
+# Charger
+genfscon proc /charger u:object_r:vendor_proc_power_supply:s0
