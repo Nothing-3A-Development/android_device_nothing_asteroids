@@ -330,6 +330,9 @@ TARGET_SCREEN_DENSITY := 440
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)
 
+# Storage
+PRODUCT_CHARACTERISTICS := nosdcard
+
 # Telephony
 PRODUCT_PACKAGES += \
     extphonelib \
