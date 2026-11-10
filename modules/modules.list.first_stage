@@ -16,7 +16,6 @@ debug-regulator.ko
 debug_symbol.ko
 dispcc-pineapple.ko
 dispcc-volcano.ko
-emkit_info.ko
 gcc-cliffs.ko
 gcc-pineapple.ko
 gcc-volcano.ko
@@ -32,8 +31,6 @@ gic_intr_routing.ko
 gpucc-pineapple.ko
 gunyah_loader.ko
 gunyah_qcom.ko
-hall_det.ko
-haptic.ko
 hwkm.ko
 icc-bcm-voter.ko
 icc-debug.ko
@@ -48,6 +45,7 @@ memory_dump_v2.ko
 minidump.ko
 msm_dma_iommu_mapping.ko
 msm_qmp.ko
+nothing_virtual_ntc.ko
 nvmem_qcom-spmi-sdam.ko
 nvmem_qfprom.ko
 phy-qcom-ufs-qmp-v4-crow.ko

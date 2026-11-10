@@ -1,3 +1,4 @@
+adsp_loader_dlkm.ko
 audio_pkt_dlkm.ko
 audio_prm_dlkm.ko
 audpkt_ion_dlkm.ko
@@ -16,7 +17,9 @@ cnss_prealloc.ko
 cnss_utils.ko
 focaltech_fts.ko
 frpc-adsprpc.ko
+goodix_fp.ko
 goodix_ts.ko
+gpr_dlkm.ko
 gsim.ko
 hdmi_dlkm.ko
 icnss2.ko
@@ -36,9 +39,9 @@ msm_kgsl.ko
 msm_video.ko
 pinctrl_lpi_dlkm.ko
 q6_dlkm.ko
-qca_cld3_peach_v2.ko
+q6_notifier_dlkm.ko
+q6_pdr_dlkm.ko
 qca_cld3_qca6750.ko
-qca_cld3_wcn6450.ko
 qce50_dlkm.ko
 qcedev-mod_dlkm.ko
 qcrypto-msm_dlkm.ko
@@ -55,13 +58,16 @@ rmnet_perf_tether.ko
 rmnet_sch.ko
 rmnet_shs.ko
 rmnet_wlan.ko
-sec_nfc.ko
+sdca_registers_dlkm.ko
 smmu_proxy_dlkm.ko
+snd_event_dlkm.ko
+spf_core_dlkm.ko
 stub_dlkm.ko
 swr_ctrl_dlkm.ko
 swr_dlkm.ko
 swr_dmic_dlkm.ko
 swr_haptics_dlkm.ko
+tfa98xx_dlkm.ko
 tz_log_dlkm.ko
 ubwcp.ko
 wcd9378_dlkm.ko

@@ -1,8 +1,9 @@
-adsp_loader_dlkm.ko
 adsp_sleepmon.ko
 altmode-glink.ko
+at803x.ko
 bam_dma.ko
 bcl_soc.ko
+bhs-irq-controller.ko
 boot_stats.ko
 bwmon.ko
 bwprof.ko
@@ -17,7 +18,6 @@ coresight-dummy.ko
 coresight-funnel.ko
 coresight-hwevent.ko
 coresight-remote-etm.ko
-coresight-replicator.ko
 coresight-stm.ko
 coresight-tgu.ko
 coresight-tmc-sec.ko
@@ -39,10 +39,8 @@ drm_display_helper.ko
 drm_dp_aux_bus.ko
 dwc3-msm.ko
 dynpf_scmi.ko
-eswin_ts.ko
 eud.ko
 f_fs_ipc_log.ko
-focaltech_fp.ko
 fsa4480-i2c.ko
 gh_ctrl.ko
 gh_irq_lend.ko
@@ -51,10 +49,10 @@ gh_rm_booster.ko
 gh_tlmm_vm_mem_access.ko
 glink_pkt.ko
 glink_probe.ko
-gpr_dlkm.ko
 gpu_dump_skip_cdev.ko
 gpucc-cliffs.ko
 gpucc-volcano.ko
+hapticdrv.ko
 hdcp_qseecom_dlkm.ko
 health_monitor.ko
 heap_mem_ext_v01.ko
@@ -63,6 +61,8 @@ hvc_gunyah.ko
 hwmon.ko
 i2c-msm-geni.ko
 i3c-master-msm-geni.ko
+led_aw20036.ko
+leds-qpnp-vibrator-ldo.ko
 leds-qti-flash.ko
 leds-qti-tri-led.ko
 llcc-qcom.ko
@@ -89,6 +89,7 @@ msm_show_epoch.ko
 msm_show_resume_irq.ko
 msm_sysstats.ko
 nb7vpq904m.ko
+nt_display_notifier.ko
 panel_event_notifier.ko
 pci-msm-drv.ko
 pcie-pdc.ko
@@ -104,8 +105,6 @@ pm8941-pwrkey.ko
 pmic-glink-debug.ko
 pmic_glink.ko
 pwm-qti-lpg.ko
-q6_notifier_dlkm.ko
-q6_pdr_dlkm.ko
 qcom-cpufreq-hw-debug.ko
 qcom-hv-haptics.ko
 qcom-pon.ko
@@ -163,21 +162,21 @@ smp2p.ko
 smp2p_sleepstate.ko
 snd-soc-hdmi-codec.ko
 snd-usb-audio-qmi.ko
-snd_event_dlkm.ko
-spf_core_dlkm.ko
 spi-msm-geni.ko
 spmi-pmic-arb-debug.ko
 sps_drv.ko
+st21nfc.ko
+st54spi.ko
 stm_console.ko
 stm_core.ko
 stm_ftrace.ko
 stm_heartbeat.ko
 stm_p_ost.ko
-stmvl53l1.ko
 sync_fence.ko
 sys_pm_vx.ko
 sysmon_subsystem_stats.ko
 thermal_config.ko
+touchpanel_event_notify.ko
 ucsi_glink.ko
 usb_f_ccid.ko
 usb_f_cdev.ko
@@ -185,3 +184,4 @@ usb_f_gsi.ko
 usb_f_qdss.ko
 videocc-volcano.ko
 wcd_usbss_i2c.ko
+wl28681-regulator.ko

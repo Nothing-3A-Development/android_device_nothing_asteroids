@@ -59,6 +59,8 @@ TARGET_NO_BOOTLOADER := true
 # Device Tree
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 TARGET_NEEDS_DTBOIMAGE := true
+TARGET_MERGE_DTBS_WILDCARD := *volcano*
+TARGET_MERGE_DTBOS_WILDCARD := asteroids*
 
 # Filesystem
 TARGET_FS_CONFIG_GEN := $(DEVICE_PATH)/config.fs
@@ -71,10 +73,10 @@ BOARD_USES_QCOM_MERGE_DTBS_SCRIPT := true
 BOARD_KERNEL_BASE        := 0x00000000
 BOARD_KERNEL_PAGESIZE    := 4096
 
-TARGET_KERNEL_SOURCE := kernel/fairphone/sm7635
+TARGET_KERNEL_SOURCE := kernel/nothing/sm7635
 TARGET_KERNEL_CONFIG := \
     gki_defconfig \
-    vendor/fps_GKI.config
+    vendor/asteroids_GKI.config
 
 BOARD_KERNEL_CMDLINE := \
     nosoftlockup \
@@ -104,7 +106,7 @@ BOARD_VENDOR_KERNEL_MODULES_LOAD := $(second_stage_modules) $(vendor_dlkm_module
 SYSTEM_KERNEL_MODULES := $(BOARD_SYSTEM_KERNEL_MODULES_LOAD)
 BOOT_KERNEL_MODULES := $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD)
 
-TARGET_KERNEL_EXT_MODULE_ROOT := kernel/fairphone/sm7635-modules
+TARGET_KERNEL_EXT_MODULE_ROOT := kernel/nothing/sm7635-modules
 # Modules which provide necessary symbols for other modules must be added first
 TARGET_KERNEL_EXT_MODULES := \
     qcom/opensource/datarmnet-ext/mem \
@@ -117,11 +119,9 @@ TARGET_KERNEL_EXT_MODULES := \
     qcom/opensource/mm-drivers/sync_fence \
     qcom/opensource/mmrm-driver \
     qcom/opensource/securemsm-kernel \
-    qcom/opensource/synx-kernel \
     qcom/opensource/wlan/platform
 
 TARGET_KERNEL_EXT_MODULES += \
-    nxp/opensource/driver \
     qcom/opensource/audio-kernel \
     qcom/opensource/bt-kernel \
     qcom/opensource/camera-kernel \
@@ -132,16 +132,12 @@ TARGET_KERNEL_EXT_MODULES += \
     qcom/opensource/datarmnet-ext/sch \
     qcom/opensource/datarmnet-ext/wlan \
     qcom/opensource/display-drivers/msm \
-    qcom/opensource/eva-kernel \
+    qcom/opensource/fingerprint \
     qcom/opensource/graphics-kernel \
     qcom/opensource/mm-sys-kernel/ubwcp \
-    qcom/opensource/spu-kernel \
     qcom/opensource/touch-drivers \
     qcom/opensource/video-driver \
-    qcom/opensource/wlan/qcacld-3.0/.peach_v2 \
-    qcom/opensource/wlan/qcacld-3.0/.qca6750 \
-    qcom/opensource/wlan/qcacld-3.0/.wcn6450 \
-    samsung_slsi/nfc/driver
+    qcom/opensource/wlan/qcacld-3.0/.qca6750
 
 # Metadata
 BOARD_USES_METADATA_PARTITION := true
