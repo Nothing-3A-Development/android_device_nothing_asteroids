@@ -73,21 +73,6 @@ on init
     chmod 0660 /sys/devices/platform/soc/1d84000.ufshc/auto_hibern8
     start logd
 
-    chmod 0660 /sys/emkit/info/acceleration
-    chmod 0660 /sys/emkit/info/gyroscope
-    chmod 0660 /sys/emkit/info/hall
-    chmod 0660 /sys/emkit/info/light
-    chmod 0660 /sys/emkit/info/magnetic
-    chmod 0660 /sys/emkit/info/pressure
-    chmod 0660 /sys/emkit/info/proximity
-    chown system system /sys/emkit/info/acceleration
-    chown system system /sys/emkit/info/gyroscope
-    chown system system /sys/emkit/info/hall
-    chown system system /sys/emkit/info/light
-    chown system system /sys/emkit/info/magnetic
-    chown system system /sys/emkit/info/pressure
-    chown system system /sys/emkit/info/proximity
-
 on early-fs
     start vold
 
@@ -99,10 +84,11 @@ on fs
     restorecon_recursive /mnt/vendor/persist
     mkdir /mnt/vendor/persist/secnvm 0770 system system
     mkdir /mnt/vendor/persist/data 0700 system system
-    mkdir /mnt/vendor/persist/factory 0771 root system
-    mkdir /mnt/vendor/persist/factory/audio 0771 root system
-    chown root system /mnt/vendor/persist/factory/audio/aw_cali.bin
-    chmod 0664 /mnt/vendor/persist/factory/audio/aw_cali.bin
+    mkdir /mnt/vendor/persist/camera 0770 cameraserver cameraserver
+    mkdir /mnt/vendor/persist/haptic 0771 system system
+    chown system system /mnt/vendor/persist/haptic/cali_data
+    chmod 0771 /mnt/vendor/persist/haptic/cali_data
+    restorecon /mnt/vendor/persist/haptic
 
 on post-fs
     #Execute virtualization manager
@@ -114,31 +100,41 @@ on late-fs
     #exec_start wait_for_keymaster
     mount_all --late
 
-    mkdir /data/vendor/focaltech 0760 system system
-    restorecon /data/vendor/focaltech
-
 on post-fs-data
     mkdir /vendor/data/tombstones 0771 system system
     # Enable WLAN cold boot calibration
     write /sys/kernel/cnss/fs_ready 1
 
-    chmod 0660 /sys/class/deviceinfo/device_info/CamOTPB
-    chmod 0660 /sys/class/deviceinfo/device_info/CamOTPB2
-    chmod 0660 /sys/class/deviceinfo/device_info/CamOTPF
-    mkdir /mnt/vendor/persist/cam_cali 0770 system system
-    restorecon_recursive /mnt/vendor/persist/cam_cali
-    mkdir /mnt/vendor/persist/camera 0770 system camera
-    chown system camera /dev/stmvl53l1_ranging
-    chmod 0660 /dev/stmvl53l1_ranging
-    chmod 0660 /sys/class/debug_ois/afdrift
-    chmod 0660 /sys/class/debug_ois/oisops
-    chmod 0660 /sys/class/debug_ois/oisreg
+    # Audio
+    chown audio audio /sys/bus/i2c/devices/13-0034/reg
+    chown audio audio /sys/bus/i2c/devices/13-0034/rw
+    chown audio audio /sys/bus/i2c/devices/13-0035/reg
+    chown audio audio /sys/bus/i2c/devices/13-0035/rw
+    chmod 0660 /sys/bus/i2c/devices/13-0034/reg
+    chmod 0660 /sys/bus/i2c/devices/13-0034/rw
+    chmod 0660 /sys/bus/i2c/devices/13-0035/reg
+    chmod 0660 /sys/bus/i2c/devices/13-0035/rw
 
-    wait /sys/devices/platform/soc/ac0000.qcom,qupv3_0_geni_se/a80000.spi/spi_master/spi0/spi0.0/gesture_wakeup 20
-    chown system system /sys/devices/platform/soc/ac0000.qcom,qupv3_0_geni_se/a80000.spi/spi_master/spi0/spi0.0/gesture_wakeup
-    chmod 0660 /sys/devices/platform/soc/ac0000.qcom,qupv3_0_geni_se/a80000.spi/spi_master/spi0/spi0.0/gesture_wakeup
-
-    mkdir /data/vendor/camera_dump 0770 system system
+    # Camera
+    mkdir /data/vendor/camera 0775 camera camera
+    chmod 0444 /mnt/vendor/persist/camera/bokeh_caldata_uw_persist.bin
+    copy /mnt/vendor/persist/camera/bokeh_caldata_uw_persist.bin /data/vendor/camera/bokeh_caldata_uw_persist.bin
+    chmod 0444 /data/vendor/camera/bokeh_caldata_uw_persist.bin
+    chown cameraserver audio /data/vendor/camera/bokeh_caldata_uw_persist.bin
+    chmod 0444 /mnt/vendor/persist/camera/bokeh_caldata_tele_persist.bin
+    copy /mnt/vendor/persist/camera/bokeh_caldata_tele_persist.bin /data/vendor/camera/bokeh_caldata_tele_persist.bin
+    chmod 0444 /data/vendor/camera/bokeh_caldata_tele_persist.bin
+    chown cameraserver audio /data/vendor/camera/bokeh_caldata_tele_persist.bin
+    copy /vendor/etc/camera/bokeh_caldata_uw_golden.bin /data/vendor/camera/bokeh_caldata_uw_golden.bin
+    chmod 0444 /data/vendor/camera/bokeh_caldata_uw_golden.bin
+    chown cameraserver audio /data/vendor/camera/bokeh_caldata_uw_golden.bin
+    copy /vendor/etc/camera/bokeh_caldata_tele_golden.bin /data/vendor/camera/bokeh_caldata_tele_golden.bin
+    chmod 0444 /data/vendor/camera/bokeh_caldata_tele_golden.bin
+    chown cameraserver audio /data/vendor/camera/bokeh_caldata_tele_golden.bin
+    symlink /mnt/vendor/persist/sensors/registry/registry/volcano_qrd_ois_manager_0.json.ois_manager_0_platform.ois.fac_cal.bias /data/vendor/camera/ois_gyro_offset
+    chown cameraserver audio /data/vendor/camera/ois_gyro_offset
+    copy /mnt/vendor/persist/camera/ois_caldata_tele_persist.bin /data/vendor/camera/ois_gain_offset
+    chown cameraserver system /data/vendor/camera/ois_gain_offset
 
 on early-boot
     verity_update_state
@@ -172,23 +168,40 @@ on boot
     chown system /sys/devices/system/cpu/hyp_core_ctl/enable
     chown system /sys/devices/system/cpu/hyp_core_ctl/hcc_min_freq
 
-    chown system system /dev/focaltech_fp
-    chmod 0660 /dev/focaltech_fp
+    # Camera
+    chown cameraserver cameraserver /proc/reserve_pool
+    chmod 0770 /proc/reserve_pool
+    chown cameraserver cameraserver /proc/reserve_pool/reserve_pool
+    chmod 0770 /proc/reserve_pool/reserve_pool
+    chown cameraserver cameraserver /proc/reserve_pool/inpool_pid
+    chmod 0770 /proc/reserve_pool/inpool_pid
+    chown cameraserver cameraserver /proc/reserve_pool/inpool_pid_0
+    chmod 0770 /proc/reserve_pool/inpool_pid_0
+    chown cameraserver cameraserver /proc/reserve_pool/inpool_pid_1
+    chmod 0770 /proc/reserve_pool/inpool_pid_1
+    chown cameraserver cameraserver /proc/reserve_pool/inpool_pid_2
+    chmod 0770 /proc/reserve_pool/inpool_pid_2
+    chown cameraserver cameraserver /proc/reserve_pool/inpool_pid_3
+    chmod 0770 /proc/reserve_pool/inpool_pid_3
+    chown cameraserver cameraserver /proc/reserve_pool/reserve_pool_pages
+    chmod 0770 /proc/reserve_pool/reserve_pool_pages
+    chown cameraserver cameraserver /proc/reserve_pool/reserve_pool_stat
+    chmod 0770 /proc/reserve_pool/reserve_pool_stat
+    chown cameraserver cameraserver /proc/reserve_pool/reserve_pool_cpu_set
+    chmod 0770 /proc/reserve_pool/reserve_pool_cpu_set
 
-    # MMITest
-    chown system system /sys/class/qcom-battery/typec_cc_orientation
-    chmod 0666 /sys/class/qcom-battery/typec_cc_orientation
-    chown system system /sys/class/udc/a600000.dwc3/current_speed
-    chmod 0666 /sys/class/udc/a600000.dwc3/current_speed
-    chmod 0666 /mnt/vendor/persist/sensors/registry/registry/volcano_spl07_0.json.spl07_0_platform.pressure.fac_cal.bias
-    chown system /sys/class/leds/led:torch_0/brightness
-    chmod 0660 /sys/class/leds/led:torch_0/brightness
-    chown system system /sys/bus/spi/devices/spi0.0/fw_version
-    chmod 0660 /sys/bus/spi/devices/spi0.0/fw_version
-    chown system system /sys/module/qcom_dload_mode/parameters/download_mode
-    chmod 0660 /sys/module/qcom_dload_mode/parameters/download_mode
-    chown system system /sys/devices/virtual/hall_switch/soc:hall_1/hall_status
-    chmod 0660 /sys/devices/virtual/hall_switch/soc:hall_1/hall_status
+    # Fingerprint
+    chown system system /dev/goodix_fp
+    chmod 0660 /dev/goodix_fp
+    mkdir /data/vendor/fpdump 0770 system system
+    chown system system /sys/panel_feature/fp_status
+    chmod 0660 /sys/panel_feature/fp_status
+
+    # Haptics
+    chown system system /proc/haptic/f0
+    chmod 0660 /proc/haptic/f0
+    chown system system /sys/class/leds/vibrator_nt/lk_f0
+    chmod 0660 /sys/class/leds/vibrator_nt/lk_f0
 
 on property:vendor.display.lcd_density=560
    setprop dalvik.vm.heapgrowthlimit 256m
@@ -262,12 +275,6 @@ service fan_control_turn_off /vendor/bin/fan_service 0
     class late_start
     user root
     disabled
-    oneshot
-
-service set_wifi_mac /vendor/bin/sh /vendor/bin/setwlanmac.sh
-    class late_start
-    user root
-    group root
     oneshot
 
 on property:vendor.audio.ssr.trigger=1
