@@ -1,25 +1,23 @@
 Copyright (C) The LineageOS Project
 
-Device configuration for Fairphone (Gen. 6)
-=========================================
+Device configuration for Nothing Phone (3a) and Phone (3a) Pro
+==============================================================
 
-The Fairphone (Gen. 6)  (codenamed _"FP6"_) is a high-end smartphone from Fairphone.
+The Nothing Phone (3a) and Phone (3a) Pro (codenamed _"asteroids"_) are
+mid-range smartphones from Nothing.
 
-It was globally released on June 25 in 2025.
+They were announced on March 4 in 2025.
 
 ## Device specifications
 
 Basic   | Spec Sheet
 -------:|:-------------------------
 Platform | Snapdragon 7s Gen 3 (SM7635)
-RAM & Storage | 8GB/256GB (LPDDR5 RAM, UFS 3.1 storage)
+RAM & Storage | 8GB/12GB RAM, 128GB/256GB storage
 Shipped Android Version | 15
-Battery | Removable, 4415 mAh
-Display | 6.31″, 120Hz LTPO, 1116x2484 (431 ppi)
+Battery | 5000 mAh
+Display | 6.77", 120Hz AMOLED, 1080x2392
 Rear camera 1 | 50MP wide angle
-Rear camera 2 | 13MP ultra wide-angle
-Front camera | 32MP in-display
-
-## Device picture
-
-![Fairphone (Gen. 6) in white](https://shop.fairphone.com/web/image/3163372-7ef1496a/1080x1080_0000s_0000s_0009_FP6-WHITE-HERO--2-FINAL_VA "Fairphone (Gen. 6) in white")
+Rear camera 2 | 50MP telephoto (3a: 2x, 3a Pro: 3x periscope)
+Rear camera 3 | 8MP ultra wide-angle
+Front camera | 32MP (3a), 50MP (3a Pro)

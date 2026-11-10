@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-DEVICE_PATH := device/fairphone/FP6
+DEVICE_PATH := device/nothing/asteroids
 
 # A/B
 AB_OTA_PARTITIONS += \
@@ -44,7 +44,7 @@ TARGET_USES_QCOM_MM_AUDIO := true
 
 # Board
 TARGET_BOARD_PLATFORM := volcano
-TARGET_BOOTLOADER_BOARD_NAME := FP6
+TARGET_BOOTLOADER_BOARD_NAME := volcano
 
 # Boot image
 BOARD_RAMDISK_USE_LZ4 := true
@@ -277,4 +277,4 @@ WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
 WPA_SUPPLICANT_VERSION := VER_0_8_X
 
 # Inherit the proprietary files BoardConfig
-include vendor/fairphone/FP6/BoardConfigVendor.mk
+include vendor/nothing/asteroids/BoardConfigVendor.mk

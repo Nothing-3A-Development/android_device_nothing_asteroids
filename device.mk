@@ -487,4 +487,4 @@ PRODUCT_PACKAGES += \
     firmware_wlanmdsp.otaupdate_symlink
 
 # Inherit from the proprietary files makefile
-$(call inherit-product, vendor/fairphone/FP6/FP6-vendor.mk)
+$(call inherit-product, vendor/nothing/asteroids/asteroids-vendor.mk)
