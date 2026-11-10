@@ -140,6 +140,14 @@ on early-boot
     verity_update_state
 
 on boot
+    # Charger
+    chown system system /proc/charger/nt_data
+    chown system system /proc/charger/nt_otg_enable
+    chown system system /proc/charger/scenario_fcc
+    chown system system /proc/charger/ship_mode
+    chown system system /proc/charger/temp
+    chown system system /proc/charger/usb_charger_en
+
     write /dev/cpuset/audio-app/cpus 0-1
     # Add a cpuset for the camera daemon
     # We want all cores for camera
