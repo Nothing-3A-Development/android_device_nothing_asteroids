@@ -236,6 +236,10 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/vendor.libdpmframework.so': blob_fixup()
         .add_needed('libbinder_shim.so')
         .add_needed('libhidlbase_shim.so'),
+    'vendor/etc/lvacfs_params/1mic/LVACFS_Configuration.txt': blob_fixup()
+        .patch_file('audio/lvacfs_1mic_config.patch'),
+    'vendor/etc/lvacfs_params/2mic/LVACFS_Configuration.txt': blob_fixup()
+        .patch_file('audio/lvacfs_2mic_config.patch'),
 
 }  # fmt: skip
 
