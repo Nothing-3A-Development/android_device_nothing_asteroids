@@ -73,6 +73,9 @@ on init
     chmod 0660 /sys/devices/platform/soc/1d84000.ufshc/auto_hibern8
     start logd
 
+    # SKU specific sysconfig and permissions
+    setprop ro.boot.product.hardware.sku ${ro.boot.hardware.sku}
+
 on early-fs
     start vold
 
@@ -99,6 +102,18 @@ on late-fs
     wait_for_prop hwservicemanager.ready true
     #exec_start wait_for_keymaster
     mount_all --late
+
+on init && property:ro.boot.pbid=Base
+    setprop ro.media.xml_variant.profiles _volcano_v1_Base
+
+on init && property:ro.boot.pbid=Pro
+    setprop ro.media.xml_variant.profiles _volcano_v1_Pro
+
+on late-fs && property:ro.boot.pbid=Base
+    mount overlay overlay /vendor/etc/camera lowerdir=/vendor/etc/camera:/odm/overlayfs_origin/base/etc/camera,context=u:object_r:vendor_configs_file:s0
+
+on late-fs && property:ro.boot.pbid=Pro
+    mount overlay overlay /vendor/etc/camera lowerdir=/vendor/etc/camera:/odm/overlayfs_origin/pro/etc/camera,context=u:object_r:vendor_configs_file:s0
 
 on post-fs-data
     mkdir /vendor/data/tombstones 0771 system system
