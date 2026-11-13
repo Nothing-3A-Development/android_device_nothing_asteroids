@@ -308,6 +308,10 @@ PRODUCT_COPY_FILES += \
 
 $(call soong_config_set,qtipower,tap_to_wake_node,/proc/touchpanel/gesture_mode)
 
+# Power optimization
+PRODUCT_PACKAGES += \
+    vendor.display.config@1.0.vendor
+
 # QSPA
 PRODUCT_PACKAGES += \
     vendor.qti.qspa-service \
