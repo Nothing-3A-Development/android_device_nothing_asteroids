@@ -145,6 +145,8 @@ on post-fs-data
     wait /proc/touchpanel/gesture_mode 20
     chown system system /proc/touchpanel/gesture_mode
     chmod 0660 /proc/touchpanel/gesture_mode
+    chown system system /proc/touchpanel/fod_mode
+    chmod 0660 /proc/touchpanel/fod_mode
 
     # Camera
     mkdir /data/vendor/camera 0775 camera camera
