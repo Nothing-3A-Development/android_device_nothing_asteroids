@@ -71,6 +71,11 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(r'\bNtCamAlgoCapacity\b', 'CameraServiceCapacity'),
     'vendor/etc/init/vendor.qti.media.c2@1.0-service.rc': blob_fixup()
         .regex_replace(r'writepid\s+/dev/cpuset/foreground/tasks', 'task_profiles ProcessCapacityHigh HighPerformance'),
+    'vendor/etc/media_codecs.xml': blob_fixup()
+        .regex_replace(
+            r'(<Include href="media_codecs_c2_audio.xml" />)',
+            r'\1\n    <Include href="media_codecs_dolby_audio.xml" />',
+        ),
     'vendor/etc/seccomp_policy/atfwd@2.0.policy': blob_fixup()
         .add_line_if_missing('lseek: 1'),
     'vendor/etc/seccomp_policy/wfdhdcphalservice.policy': blob_fixup()
