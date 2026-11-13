@@ -33,3 +33,10 @@ genfscon sysfs /devices/platform/soc/soc:spf_core_platform/soc:spf_core_platform
 
 # Glyph
 genfscon sysfs /devices/platform/soc/8c0000.qcom,qupv3_1_geni_se/880000.i2c/i2c-7/7-003a/leds/aw20036_led u:object_r:vendor_sysfs_glyph:s0
+
+# Power stats
+genfscon sysfs /module/qcom_stats/rpmh_stats/nt_master_stats u:object_r:sysfs_soc_sleep:s0
+genfscon sysfs /module/qcom_stats/soc_sleep/nt_rpmh_stats u:object_r:sysfs_soc_sleep:s0
+
+# Wakeup
+genfscon sysfs /devices/platform/soc/3000000.remoteproc-adsp/remoteproc/remoteproc3/3000000.remoteproc-adsp:glink-edge/3000000.remoteproc-adsp:glink-edge.adsp_apps.-1.-1/wakeup u:object_r:sysfs_wakeup:s0
