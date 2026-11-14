@@ -1259,8 +1259,8 @@ vendor/lib64/vendor.qti.hardware.limits@1.2.so|2e2a1f31423af328c9ef98dce45da858b
 # Media
 system_ext/lib64/libmmosal.so|652aa00e3df35ec56fdd78b02c826bd2ba18f606
 system_ext/lib64/libmmparser_lite.so|16dc1b74779e21684f26c06f31cd092f0afdd584
-vendor/bin/hw/vendor.qti.media.c2@1.0-service|b20d45c1523c925c6b17456a5f7b011052e3daed
-vendor/bin/hw/vendor.qti.media.c2audio@1.0-service|d328c0f346ed9d1dc62a7a5429d8aedd906bbc3a
+vendor/bin/hw/vendor.qti.media.c2@1.0-service|b20d45c1523c925c6b17456a5f7b011052e3daed|fba8c98018e9081bdf1d792572b669b9cdd02b7c
+vendor/bin/hw/vendor.qti.media.c2audio@1.0-service|d328c0f346ed9d1dc62a7a5429d8aedd906bbc3a|045e9813784e2697a78e74197c4070a02d092be0
 vendor/bin/init.qti.media.sh|f9a206293aab358805cb0f4a646694a90fbe4a08
 vendor/etc/init/init.qti.media.rc|c3a173fc170b35727592e795f3801a45ec79933d
 vendor/etc/init/vendor.qti.media.c2@1.0-service.rc|a2cb0e890149b74e41d2f6410f0c669d4ab4d3e1|7f3fd54ba919ca9948113fb91bb9c17a69e6a5f7
