@@ -250,6 +250,9 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.nfc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.xml \
     frameworks/native/data/etc/android.hardware.se.omapi.uicc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.se.omapi.uicc.xml
 
+# Nt-fwk
+$(call inherit-product, hardware/nothing/nt-fwk/nt-fwk.mk)
+
 # Overlays
 PRODUCT_PACKAGES += \
     CarrierConfigResCommon_Sys \
@@ -335,7 +338,8 @@ PRODUCT_COPY_FILES += \
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
-    $(LOCAL_PATH)
+    $(LOCAL_PATH) \
+    hardware/nothing
 
 # Storage
 PRODUCT_CHARACTERISTICS := nosdcard
@@ -362,6 +366,7 @@ PRODUCT_PACKAGES += \
     qcrilNrDb_vendor
 
 PRODUCT_BOOT_JARS += \
+    nt-telephony-interface \
     telephony-ext
 
 PRODUCT_COPY_FILES += \
