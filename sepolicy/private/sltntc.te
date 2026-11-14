@@ -1,0 +1,12 @@
+type sltntc_exec, system_file_type, exec_type, file_type;
+type sltntc_service, service_manager_type;
+
+init_daemon_domain(sltntc)
+
+binder_use(sltntc)
+binder_call(sltntc, system_app)
+binder_call(system_app, sltntc)
+add_service(sltntc, sltntc_service)
+
+hal_client_domain(sltntc, hal_health)
+allow sltntc hal_health:memfd_file { read write getattr map };

@@ -6,4 +6,6 @@
 (typeattributeset new_objects
   ( new_objects
     glyph_app
+    sltntc
+    sysfs_virtual_temp
     vendor_sysfs_glyph))

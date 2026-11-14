@@ -1838,7 +1838,6 @@ vendor/etc/init/vendor.qti.tftp.rc|e06161bd3638dc952f360f238ba672d591f6d28b
 
 # Thermal
 system_ext/bin/sltntc|b48ecfcc88e5f5c46e701384582df8341c71b898
-system_ext/etc/init/sltntc.rc|16175524c908b1db3350758af9397558d236dcea
 system_ext/etc/sltntc/sltntc.conf|961232618ddf33f800676454d745d57bf0ff9e22
 system_ext/etc/sltntc/sltntc_SM7635.conf|ff5376a2794fd53384136da0c351e1204cc2635e
 system_ext/etc/sltntc/sltntc_SM8475.conf|c17e318e9c1563d6c7bfe8a373effaaece0c5e47

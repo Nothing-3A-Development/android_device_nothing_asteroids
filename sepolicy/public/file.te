@@ -1,2 +1,5 @@
 # Glyph LEDs
 type vendor_sysfs_glyph, sysfs_type, fs_type;
+
+# Skin temperature
+type sysfs_virtual_temp, sysfs_type, fs_type;

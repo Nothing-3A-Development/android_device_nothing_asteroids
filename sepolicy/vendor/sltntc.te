@@ -1,0 +1,2 @@
+allow sltntc sysfs_virtual_temp:file rw_file_perms;
+r_dir_file(sltntc, vendor_sysfs_usb_supply)
