@@ -1,0 +1,9 @@
+allow { platform_app platform_app_36 } adsprpcd_file:dir { getattr search };
+
+# Platform apps targeting API 36 run as platform_app_36
+hal_client_domain(platform_app_36, vendor_hal_qspmhal)
+
+# Nothing Camera reaches INtCamService, which calls back with the results
+allow { platform_app platform_app_36 } vendor_hal_noth_camera_service:service_manager find;
+binder_call({ platform_app platform_app_36 }, hal_camera_default)
+binder_call(hal_camera_default, { platform_app platform_app_36 })

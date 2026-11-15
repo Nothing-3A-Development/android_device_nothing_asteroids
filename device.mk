@@ -132,6 +132,13 @@ PRODUCT_PACKAGES += \
     android.hardware.boot-service.qti.recovery
 
 # Camera
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/permissions/cameraserver-permissions.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/cameraserver-permissions.xml \
+    $(LOCAL_PATH)/configs/sysconfig/ntcamera-hiddenapi-allowlist.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/sysconfig/ntcamera-hiddenapi-allowlist.xml \
+    $(LOCAL_PATH)/rootdir/etc/init.nothing.camera.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.nothing.camera.rc
+
+$(call soong_config_set,camera,package_name,com.nothing.device.package_name)
+
 $(call soong_config_set_bool,camera,override_format_from_reserved,true)
 
 PRODUCT_COPY_FILES += \
@@ -140,6 +147,9 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.camera.front.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.front.xml \
     frameworks/native/data/etc/android.hardware.camera.full.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.full.xml \
     frameworks/native/data/etc/android.hardware.camera.raw.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.raw.xml
+
+# Nothing Camera
+$(call inherit-product, vendor/nothing/camera/nothing-camera.mk)
 
 # Display
 PRODUCT_PACKAGES += \

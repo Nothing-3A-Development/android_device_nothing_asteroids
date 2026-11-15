@@ -48,6 +48,7 @@ ro.bluetooth.a2dp_offload.supported=true
 vendor.hw.fm.init=0
 
 # Camera
+persist.vendor.camera.gyroversion=2
 camera.disable_zsl_mode=1
 ro.camera.disableHeicUltraHDR=true
 ro.camera.enableCamera1MaxZsl=1

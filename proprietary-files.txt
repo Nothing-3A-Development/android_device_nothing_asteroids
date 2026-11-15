@@ -182,6 +182,7 @@ vendor/etc/camera/bokeh_caldata_uw_golden.bin|9694615ad905a6700ffb37a138fe565692
 vendor/etc/camera/bokeh_caldata_uw_golden_Pro.bin|0c5358c9405c12a4e86222d1af5369d82ad7bf3e
 vendor/etc/camera/decision.json|7206d787d701392697b6c98b540ef29441b19062
 vendor/etc/camera/decision_pro.json|be5d6edd8c5584e84b696630da4d66c3c073e882
+vendor/etc/camera/facedetect/VegaDetect.model|68ce63af771ca51c58903c1858306a872679456e
 vendor/etc/camera/facesr.model|8c901bfafa8630585b80c0bfb9a731d0975572af
 vendor/etc/camera/filter/aifeiertieta/config.json|068b235ba0b536156b4a6a179958bb2f4e6f6863
 vendor/etc/camera/filter/aifeiertieta/content.json|db2b3abd84c17543788adbea18f174b30bd7ecf3
@@ -481,6 +482,7 @@ vendor/lib64/camera/node/com.nothing.node.aimoon.so|23a991dc026fbcbf26b622ed6fa1
 vendor/lib64/camera/node/com.nothing.node.b2y.so|389d7dbfe40f42c3db80771ea3cc9600dd50e48c
 vendor/lib64/camera/node/com.nothing.node.beauty.so|ad749b7cdc5659f1b6b1087d7e06126bdf937cb0
 vendor/lib64/camera/node/com.nothing.node.bokehhdr.so|9a8b002bb025b5f8e0186763a9f23e934bfca6d4
+vendor/lib64/camera/node/com.nothing.node.cfr.so|c6956ab09665ab9974c7d210066458ac367dfd1c
 vendor/lib64/camera/node/com.nothing.node.darkvision.so|68b38c164b07bed653310e72b40a0c329a283dff
 vendor/lib64/camera/node/com.nothing.node.dmp.so|9a31e2ae2528fb55a2377da7b2fdba790b90ce60
 vendor/lib64/camera/node/com.nothing.node.filter.so|9a078b0706637127dbb2c2533bb18b19ea46ac9d
@@ -617,7 +619,7 @@ vendor/lib64/libntcamimage_io.so|416c7985bb1c5890a4fa7e031f0c552801478fc4
 vendor/lib64/libntcammetadata.so|e2fb8a6c7b5ad6f4ceb4a348f7fcd60c0cf99c92
 vendor/lib64/libntcampipepb.so|18b2914679d27288a59adf6c60cce0389bc0bb75
 vendor/lib64/libntcamselector.so|93a309b79ec767ed543bb672b92235dec64e64ff
-vendor/lib64/libntcamskia.so;DISABLE_CHECKELF|41a926f796536a29deaa43b7275d4d8f5aa360c8
+vendor/lib64/libntcamskia.so;DISABLE_CHECKELF|41a926f796536a29deaa43b7275d4d8f5aa360c8|3f4fa817a576f09d4ba5a19857987c72d777ae16
 vendor/lib64/libntcamthread.so|bbdfdc482c93270ce6400afcc273c10460a7967a
 vendor/lib64/libntcamultrahdr.so|671578b83246e8ae84f777a0f9d3bd49902a5c9c
 vendor/lib64/libntcamyuv.so|02a6237d226713f54f68e7baf7655899a37ebe20
@@ -627,6 +629,7 @@ vendor/lib64/libopencv.so|ff57182add44115869b4d4f664e6a74931658a41
 vendor/lib64/libopencv3a.so|98c09c38a4bfd0d757e3ef1573aa98e2b64fb3fa
 vendor/lib64/libopestriping.so|cd84d1a8e26c2c6e175bd7faf305d4450a682e3f|5cb9d52c95024938678da6792e1bffd94c033336
 vendor/lib64/libos.so|38420ace515cbbb93efe91a24fbe47f1c9d421b4
+vendor/lib64/libpfr.so|eb9fbdc8a97bedeb55095989a32626a64c7ed135
 vendor/lib64/libportrait_repair_qnn.so|2e5c47bdf436a85d7338a4ad8da83ca6252d3216
 vendor/lib64/libqll.so|c65e4f051420b6c28ff6ff6f893f4a3f119e8b8a
 vendor/lib64/libqll10.so|bb7d7cdf5bfb9dd8e0b911e344b7b809c77efa40
@@ -643,6 +646,7 @@ vendor/lib64/libtfestriping.so|adb17215d7f0d804349bc2fdbb3eeb4f2a5d6ff5|0c683f5d
 vendor/lib64/libthreadutils.so|72688e6a99ac780149622f5e67eeb876d0dcd3bc
 vendor/lib64/libubifocus.so|8eea2c9719d6a09962696ea3dc428895c329896a|2ee7448110a53aa989a4edb30675fe617bf67317
 vendor/lib64/libubwcp.so|7107a70407f4a5ce1c96663ce1807a04340fb6ca
+vendor/lib64/libvega_common.so|557cba6abd987c2b6693cb3f9624c90c0194045c
 vendor/lib64/libvideoml.so|afe6588ee8749b96cf4cbf1f4532a060ed889ad0
 vendor/lib64/libvidhance.so|af8c755dcb32cd8ab3d19b9c6ea8972b10587caa
 vendor/lib64/libwa_opticalzoomfactor.so|ca7baaf02f28f3aaa1e418cd9ccd8ec25de3944a

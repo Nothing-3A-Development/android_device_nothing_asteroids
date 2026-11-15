@@ -1,0 +1,8 @@
+# Nothing Camera writes ro.product.brand_device_name into EXIF and watermarks, an empty
+# value crashes its EXIF writer. Stock sets it from Nothing's vendor props. One build
+# serves both variants here, so pick the name from the bootloader's pbid.
+on property:ro.boot.pbid=Pro
+    setprop ro.product.brand_device_name "Nothing Phone (3a) Pro"
+
+on property:ro.boot.pbid=Base
+    setprop ro.product.brand_device_name "Nothing Phone (3a)"

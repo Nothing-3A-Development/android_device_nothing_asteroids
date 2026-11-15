@@ -4,7 +4,7 @@
 /vendor/bin/hw/android\.hardware\.power\.stats-service                   u:object_r:hal_power_stats_default_exec:s0
 /vendor/bin/hw/android\.hardware\.secure_element-service\.thales         u:object_r:hal_secure_element_default_exec:s0
 /vendor/bin/hw/vendor\.noth\.hardware\.charge-service                    u:object_r:hal_nt_charger_exec:s0
-/vendor/bin/hw/vendor\.noth\.hardware\.camera-service                    u:object_r:vendor_hal_camera_default_exec:s0
+/vendor/bin/hw/vendor\.noth\.hardware\.camera-service                    u:object_r:hal_camera_default_exec:s0
 /vendor/bin/hw/vendor\.noth\.hardware\.sensor\.sensor_extension-service  u:object_r:vendor_sensor_extension_default_exec:s0
 /vendor/bin/hw/vendor\.nothing\.hardware\.biometrics\.fingerprint-service u:object_r:hal_fingerprint_default_exec:s0
 
@@ -12,3 +12,27 @@
 /dev/ntfeature                                                           u:object_r:ntf_file:s0
 /dev/aac_richtap                                                         u:object_r:aac_richtap_dev_device:s0
 /dev/ics_sfdc                                                            u:object_r:aac_richtap_dev_device:s0
+
+# Same process HALs
+/vendor/lib/rfsa/adsp/libarc_htp_driver_skel\.so                       u:object_r:same_process_hal_file:s0
+/vendor/lib/rfsa/adsp/libQnnHtpV73\.so                                 u:object_r:same_process_hal_file:s0
+/vendor/lib/rfsa/adsp/libQnnHtpV73Skel\.so                             u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libarc\.ion\.so                                       u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libarcsoft_ai_moon\.so                                u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libarcsoft_aiscenedetection\.so                       u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libarcsoft_beautyshot\.so                             u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libarcsoft_dualcam_refocus_image\.so                  u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libarcsoft_dualcam_refocus_preview\.so                u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libarcsoft_lensstaindetection\.so                     u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libarcsoft_panorama\.so                               u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libarcsoft_portrait_distortion_correction\.so         u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libarcsoft_qnnhtp\.so                                 u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libarcsoft_scbokeh_video\.so                          u:object_r:same_process_hal_file:s0
+/vendor/lib64/libcameradecision\.so                                    u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libmorpho_RapidEffect\.so                             u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libmpbase\.so                                         u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libnoteengine\.so                                     u:object_r:same_process_hal_file:s0
+/vendor/lib64/libQnnHtp\.so                                            u:object_r:same_process_hal_file:s0
+/vendor/lib64/libQnnHtpV73Stub\.so                                     u:object_r:same_process_hal_file:s0
+/vendor/lib64/libQnnSystem\.so                                         u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/vendor\.qti\.hardware\.camera\.postproc@1\.0(-nothing)?\.so u:object_r:same_process_hal_file:s0

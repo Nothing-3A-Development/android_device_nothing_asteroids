@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<permissions>
+    <!-- The Nothing camera service runs as cameraserver and reads the
+         permission gated camera characteristics (lens pose, intrinsics,
+         distortion) for the dual camera depth engine. -->
+    <assign-permission name="android.permission.CAMERA" uid="cameraserver" />
+    <assign-permission name="android.permission.SYSTEM_CAMERA" uid="cameraserver" />
+</permissions>
