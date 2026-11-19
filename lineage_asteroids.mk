@@ -7,7 +7,7 @@
 $(call inherit-product, device/nothing/asteroids/device.mk)
 
 # Inherit from common lineage configuration
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+$(call inherit-product, vendor/rr/config/common_full_phone.mk)
 
 PRODUCT_NAME := lineage_asteroids
 PRODUCT_DEVICE := asteroids
