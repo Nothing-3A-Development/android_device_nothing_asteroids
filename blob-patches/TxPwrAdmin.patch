@@ -1,0 +1,35 @@
+diff --git a/smali/vendor/qti/data/txpwradmin/WwanNetworkInfoRelay.smali b/smali/vendor/qti/data/txpwradmin/WwanNetworkInfoRelay.smali
+index acc7a26..e5da7dc 100644
+--- a/smali/vendor/qti/data/txpwradmin/WwanNetworkInfoRelay.smali
++++ b/smali/vendor/qti/data/txpwradmin/WwanNetworkInfoRelay.smali
+@@ -1051,7 +1051,12 @@
+ 
+     sget-object v3, Lvendor/qti/data/txpwradmin/WwanNetworkInfoRelay;->dataConnectionStateListener:Lvendor/qti/data/txpwradmin/WwanNetworkInfoRelay$DataConnectionStateListener;
+ 
++    :try_start_dds
+     invoke-virtual {v1, v4, v3}, Landroid/telephony/TelephonyManager;->registerTelephonyCallback(Ljava/util/concurrent/Executor;Landroid/telephony/TelephonyCallback;)V
++    :try_end_dds
++    .catch Ljava/lang/IllegalStateException; {:try_start_dds .. :try_end_dds} :catch_dds
++
++    :goto_dds
+ 
+     .line 353
+     iget v1, p0, Lvendor/qti/data/txpwradmin/WwanNetworkInfoRelay;->activeCurrDDSId:I
+@@ -1125,6 +1130,17 @@
+     .end local v1    # "slotId":I
+     :cond_2
+     return-void
++
++    :catch_dds
++    move-exception v1
++
++    const-string v3, "txpwradmin:WwanStaInfo"
++
++    const-string v4, "updateCurrentActiveDds: listener already registered"
++
++    invoke-static {v3, v4}, Lvendor/qti/data/txpwradmin/TxLog;->d(Ljava/lang/String;Ljava/lang/String;)V
++
++    goto :goto_dds
+ .end method
+ 
+ 
