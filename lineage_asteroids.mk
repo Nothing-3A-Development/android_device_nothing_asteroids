@@ -9,6 +9,7 @@ $(call inherit-product, device/nothing/asteroids/device.mk)
 # Read by vendor/rr before the inherit below.
 TARGET_HAS_UDFPS := true
 WITH_DUCK_RKP := true
+RR_MAINTAINER := Aniket
 
 # Inherit from common lineage configuration
 $(call inherit-product, vendor/rr/config/common_full_phone.mk)
