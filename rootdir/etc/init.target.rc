@@ -368,6 +368,8 @@ on post-fs-data
     mkdir /data/vendor/audio/acdbdata/delta 0770 media audio
 
 on property:sys.boot_completed=1
+    swapon_all /vendor/etc/fstab.zram
+
     #WDSP FW boot sysfs node used by STHAL
     chown media audio /sys/kernel/wdsp0/boot
     chown media audio /sys/kernel/wcd_cpe0/fw_name
