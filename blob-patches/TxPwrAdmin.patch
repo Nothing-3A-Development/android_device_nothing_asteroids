@@ -1,8 +1,19 @@
 diff --git a/smali/vendor/qti/data/txpwradmin/WwanNetworkInfoRelay.smali b/smali/vendor/qti/data/txpwradmin/WwanNetworkInfoRelay.smali
-index acc7a26..e5da7dc 100644
+index acc7a26..643bb71 100644
 --- a/smali/vendor/qti/data/txpwradmin/WwanNetworkInfoRelay.smali
 +++ b/smali/vendor/qti/data/txpwradmin/WwanNetworkInfoRelay.smali
-@@ -1051,7 +1051,12 @@
+@@ -967,6 +967,10 @@
+ .method private updateCurrentActiveDds()V
+     .locals 5
+ 
++    monitor-enter p0
++
++    :try_start_sync
++
+     .line 343
+     invoke-static {}, Landroid/telephony/SubscriptionManager;->getDefaultDataSubscriptionId()I
+ 
+@@ -1051,7 +1055,12 @@
  
      sget-object v3, Lvendor/qti/data/txpwradmin/WwanNetworkInfoRelay;->dataConnectionStateListener:Lvendor/qti/data/txpwradmin/WwanNetworkInfoRelay$DataConnectionStateListener;
  
@@ -15,10 +26,11 @@ index acc7a26..e5da7dc 100644
  
      .line 353
      iget v1, p0, Lvendor/qti/data/txpwradmin/WwanNetworkInfoRelay;->activeCurrDDSId:I
-@@ -1125,6 +1130,17 @@
+@@ -1124,7 +1133,32 @@
+     .line 363
      .end local v1    # "slotId":I
      :cond_2
-     return-void
++    goto :sync_exit
 +
 +    :catch_dds
 +    move-exception v1
@@ -30,6 +42,20 @@ index acc7a26..e5da7dc 100644
 +    invoke-static {v3, v4}, Lvendor/qti/data/txpwradmin/TxLog;->d(Ljava/lang/String;Ljava/lang/String;)V
 +
 +    goto :goto_dds
++    :try_end_sync
++    .catchall {:try_start_sync .. :try_end_sync} :catchall_sync
++
++    :sync_exit
++    monitor-exit p0
++
+     return-void
++
++    :catchall_sync
++    move-exception v0
++
++    monitor-exit p0
++
++    throw v0
  .end method
  
  
