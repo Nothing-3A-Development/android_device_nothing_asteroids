@@ -195,6 +195,8 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.telephony.euicc.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_ProTUR/android.hardware.telephony.euicc.xml \
 
 # Face Unlock
+TARGET_FACE_UNLOCK_SUPPORTED := true
+
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.biometrics.face.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.biometrics.face.xml
 
@@ -202,6 +204,8 @@ PRODUCT_PACKAGES += \
     SettingsOverlayFaceUnlockNothing
 
 # Fingerprint
+TARGET_HAS_UDFPS := true
+
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.fingerprint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.fingerprint.xml
 
@@ -439,6 +443,8 @@ PRODUCT_PACKAGES += \
     update_verifier
 
 # USB
+TARGET_BUILD_DEVICE_AS_WEBCAM := true
+
 PRODUCT_PACKAGES += \
     android.hardware.usb-service.qti \
     android.hardware.usb.gadget-service.qti
